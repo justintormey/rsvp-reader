@@ -2,6 +2,12 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-04
+
+### Fixed
+- Clicking the reading area with a mouse starts and pauses, the same as a tap.
+- The label at the top left says READING while it reads and DONE at the end. It used to stay on PAUSED once text was loaded.
+
 ## [1.0.0] - 2026-08-18
 
 SemVer baseline established.

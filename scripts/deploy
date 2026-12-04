@@ -34,7 +34,7 @@ S3_PATH="s3://justintormey.com/${S3_PREFIX}"
 
 EXCLUDES=(
   --exclude ".git/*" --exclude ".local/*" --exclude "scripts/*"
-  --exclude "README.md" --exclude "CLAUDE.md" --exclude "history.md"
+  --exclude "README.md" --exclude "CLAUDE.md" --exclude "history.md" --exclude "CHANGELOG.md" --exclude "VERSION"
   --exclude ".gitignore" --exclude ".DS_Store" --exclude "*.swp"
 )
 

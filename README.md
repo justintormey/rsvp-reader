@@ -23,7 +23,7 @@ build, no backend, no libraries beyond two Google Fonts).
     and `@para`, which populate a proper table of contents on the scrubber
     (chapter marks render in blue) and trigger a fading chapter-name overlay
     as you cross into a new one.
-- **Gestures**: tap to pause/resume, swipe left/right to jump a paragraph,
+- **Gestures**: tap or click to pause/resume, swipe left/right to jump a paragraph,
   swipe up/down to nudge speed ±25 WPM, long-press to restart, drag the
   scrubber to jump anywhere, tap Mark to bookmark your spot. Keyboard
   equivalents work too (space, arrows, `b`).

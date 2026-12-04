@@ -401,7 +401,9 @@ Start at three hundred words per minute. Stay there for an entire chapter before
   const wordCurrent = $('wordCurrent');
   const wordPrev = $('wordPrev');
   const wordNext = $('wordNext');
-  const statusEl = $('status'), topbar = $('topbar');
+  const topbar = $('topbar');
+  // Looked up each time: loading text replaces the label, and a titled book has none
+  const setStatus = s => { const el = $('status'); if (el) el.textContent = s; };
   const bookTitleEl = $('bookTitle');
   const chapterLabel = $('chapterLabel');
   const posText = $('posText'), wpmText = $('wpmText');
@@ -732,7 +734,7 @@ Start at three hundred words per minute. Stay there for an entire chapter before
     if (!state.playing) return;
     if (state.idx >= state.words.length) {
       pause();
-      statusEl.textContent = 'DONE';
+      setStatus('DONE');
       return;
     }
     const w = state.words[state.idx];
@@ -746,14 +748,14 @@ Start at three hundred words per minute. Stay there for an entire chapter before
     if (!state.words.length) { openSettings(); return; }
     if (state.idx >= state.words.length) state.idx = 0;
     state.playing = true;
-    statusEl.textContent = 'READING';
+    setStatus('READING');
     topbar.classList.remove('paused');
     hideHint();
     tick();
   }
   function pause() {
     state.playing = false;
-    statusEl.textContent = 'PAUSED';
+    setStatus('PAUSED');
     topbar.classList.add('paused');
     clearTimeout(state.timer);
     showHint();
@@ -817,7 +819,7 @@ Start at three hundred words per minute. Stay there for an entire chapter before
 
   // ---------- GESTURES ----------
   const stage = $('stage');
-  let touchStart = null, longPressTimer = null, didLongPress = false, didSwipe = false;
+  let touchStart = null, longPressTimer = null, didLongPress = false, didSwipe = false, lastTouch = 0;
 
   stage.addEventListener('touchstart', e => {
     const t = e.touches[0];
@@ -837,6 +839,7 @@ Start at three hundred words per minute. Stay there for an entire chapter before
     if (Math.abs(dx) > 10 || Math.abs(dy) > 10) clearTimeout(longPressTimer);
   }, { passive: true });
   stage.addEventListener('touchend', e => {
+    lastTouch = Date.now();
     clearTimeout(longPressTimer);
     if (!touchStart || didLongPress) { touchStart = null; return; }
     const t = e.changedTouches[0];
@@ -854,6 +857,8 @@ Start at three hundred words per minute. Stay there for an entire chapter before
     if (!didSwipe) toggle();
     touchStart = null;
   }, { passive: true });
+  // Mouse. A tap also sends a click right after touchend, and that one is already handled
+  stage.addEventListener('click', () => { if (Date.now() - lastTouch > 700) toggle(); });
 
   window.addEventListener('keydown', e => {
     if (settings.classList.contains('open')) return;
