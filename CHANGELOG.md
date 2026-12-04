@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-04
+
+### Fixed
+- Your place is saved with every word, so closing the page while it reads no longer loses it. It used to be saved only on pause, bookmark or closing settings.
+
 ## [1.0.1] - 2026-12-04
 
 ### Fixed
