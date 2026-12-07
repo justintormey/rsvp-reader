@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-06
+
+### Added
+- Page views are now counted by the household's self-hosted, cookieless GoatCounter (`ugh.8a9s.com`). The standard two-line tag sits in `<head>` of `index.html`; views report under `demo.justintormey.com/rsvp-reader`. A demo start (the first tap, click or key press of a visit) arrives through the counter script itself, so the page carries no event code. The reader itself is unchanged.
+
 ## [1.0.2] - 2026-12-04
 
 ### Fixed
